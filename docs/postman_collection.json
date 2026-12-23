@@ -1,0 +1,330 @@
+{
+ "info": {
+  "name": "Library System",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "List books",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/books?search=&page=1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Get books",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/books/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Create books",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:4000/api/books",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\": \"Florante at Laura\", \"author\": \"Francisco Balagtas\", \"isbn\": \"9780000000099\", \"copies\": 2}"
+    }
+   }
+  },
+  {
+   "name": "Update books",
+   "request": {
+    "method": "PUT",
+    "url": "http://localhost:4000/api/books/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"title\": \"Noli Me Tangere\", \"author\": \"Jose Rizal\", \"isbn\": \"9780000000001\", \"copies\": 4}"
+    }
+   }
+  },
+  {
+   "name": "Delete books (change id)",
+   "request": {
+    "method": "DELETE",
+    "url": "http://localhost:4000/api/books/2",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Error 400 books",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:4000/api/books",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{}"
+    }
+   }
+  },
+  {
+   "name": "Error 404 books",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/books/9999",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "List members",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/members?search=&page=1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Get members",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/members/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Create members",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:4000/api/members",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Maria Clara\", \"email\": \"maria@example.com\", \"course\": \"BSIT\"}"
+    }
+   }
+  },
+  {
+   "name": "Update members",
+   "request": {
+    "method": "PUT",
+    "url": "http://localhost:4000/api/members/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"Juan Dela Cruz\", \"email\": \"juan@example.com\", \"course\": \"BSCS\"}"
+    }
+   }
+  },
+  {
+   "name": "Delete members (change id)",
+   "request": {
+    "method": "DELETE",
+    "url": "http://localhost:4000/api/members/2",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Error 400 members",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:4000/api/members",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{}"
+    }
+   }
+  },
+  {
+   "name": "Error 404 members",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/members/9999",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "List borrows",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/borrows?status=active",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Create borrow",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:4000/api/borrows",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"bookId\": 1, \"memberId\": 1, \"dueDate\": \"2027-01-15\"}"
+    }
+   }
+  },
+  {
+   "name": "Get borrow",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/borrows/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Update due date",
+   "request": {
+    "method": "PUT",
+    "url": "http://localhost:4000/api/borrows/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"dueDate\": \"2027-01-20\"}"
+    }
+   }
+  },
+  {
+   "name": "Return",
+   "request": {
+    "method": "PATCH",
+    "url": "http://localhost:4000/api/borrows/1/return",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Delete borrow",
+   "request": {
+    "method": "DELETE",
+    "url": "http://localhost:4000/api/borrows/1",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  },
+  {
+   "name": "Error 400 borrow",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:4000/api/borrows",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{}"
+    }
+   }
+  },
+  {
+   "name": "Error 404 borrow",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:4000/api/borrows/9999",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   }
+  }
+ ]
+}
